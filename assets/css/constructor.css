@@ -1,0 +1,150 @@
+/* =====================================================================
+   COLORES Y MEDIDAS BASE — cambia estas variables para rehacer el diseño
+   ===================================================================== */
+:root {
+  --fondo: #efe8dc;     /* fondo de la página */
+  --mesa: #E6A670;      /* mesa de la izquierda */
+  --plato: #fffaf0;     /* interior del plato */
+  --borde: #5F3D2E;     /* líneas y texto fuerte */
+  --texto: #5F3D2E;
+  --papel: #fff8e6;     /* ticket, etiqueta y modal */
+  --acento: #5F3D2E;    /* botones */
+  --acento-texto: #ffffff;
+  --radio: 10px;
+  --fuente: 'Fredoka', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* ---------- Escena de 3 columnas ---------- */
+.escena {
+  height: calc(100vh - var(--alto)); position: relative; overflow: hidden;
+  display: grid; grid-template-columns: minmax(170px, 1fr) minmax(280px, 2fr) minmax(190px, 1fr);
+  align-items: center; gap: 1rem;
+}
+
+/* ---------- Mesa (izquierda) ---------- */
+.mesa {
+  height: calc(100vh - var(--alto) - 3rem); width: 100%; background: var(--mesa);
+  border: 3px solid var(--borde); border-left: 0;
+  border-radius: 0 50% 50% 0 / 0 50% 50% 0;
+  display: flex; align-items: center; padding: 0 2.5rem 0 1rem;
+}
+.opciones { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+.opcion {
+  all: unset; cursor: pointer; display: flex; align-items: center; gap: .6rem;
+}
+.opcion:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: var(--radio); }
+.opcion .muestra { width: 56px; height: 56px; display: grid; place-items: center; flex: none; }
+.opcion .nombre {
+  background: var(--papel); border: 2px solid var(--borde); border-radius: 6px;
+  padding: .15rem .45rem; font-size: .8rem; line-height: 1.2;
+}
+.opcion.marcada .nombre { background: var(--acento); color: var(--acento-texto); }
+.opcion:hover .forma { transform: scale(1.08); }
+
+/* ---------- Formas geométricas (sustituye por fotos con la propiedad "imagen") ---------- */
+.forma { background: var(--c, #bbb) center / contain no-repeat; border: 2px solid var(--borde); transition: transform .15s; }
+.forma.f-circulo   { width: 100%; aspect-ratio: 1;   border-radius: 50%; }
+.forma.f-cuadrado  { width: 100%; aspect-ratio: 1;   border-radius: 12%; }
+.forma.f-pastilla  { width: 100%; aspect-ratio: 2/1; border-radius: 999px; }
+.forma.f-triangulo { width: 100%; aspect-ratio: 1;   clip-path: polygon(50% 5%, 98% 95%, 2% 95%); border: 0; }
+.forma.con-imagen  { background-color: transparent; border: 0; border-radius: 0; clip-path: none; }
+.muestra .forma { max-width: 56px; }
+
+/* ---------- Plato (centro) ---------- */
+.centro { display: grid; place-items: center; }
+.plato {
+  position: relative; width: min(calc(100vh - var(--alto) - 3rem), 100%); aspect-ratio: 1; border-radius: 50%;
+  background: var(--plato); border: 6px solid var(--borde);
+  box-shadow: inset 0 0 0 14px var(--papel), inset 0 0 0 16px var(--borde);
+}
+.plato .item { position: absolute; translate: -50% -50%; cursor: pointer; }
+.plato .item .forma { width: 100%; }
+.plato .item:hover { filter: brightness(.9); }
+
+/* Tapa que cubre el plato al pedir */
+.tapa {
+  position: absolute; z-index: 20; inset: -6px; border-radius: 50%; background: var(--borde);
+  color: var(--papel); display: grid; place-items: center; font-weight: 700; font-size: 1.4rem;
+  text-align: center; padding: 20%; transform: scale(.3) rotate(-540deg); opacity: 0; pointer-events: none;
+  transition: transform .85s cubic-bezier(.2, .8, .2, 1), opacity .3s;
+}
+.tapa.cerrada { transform: scale(1) rotate(0); opacity: 1; }
+
+/* ---------- Ticket (derecha) ---------- */
+.ticket {
+  background: var(--papel); border: 2px solid var(--borde); border-radius: 4px;
+  padding: 1rem; margin-right: 1.5rem; font-size: .85rem; max-height: 86vh; overflow: auto;
+}
+.ticket h2 { font-size: 1.2rem; margin: 0; text-align: center; }
+.ticket .sub { margin: .1rem 0 .8rem; text-align: center; font-size: .7rem; }
+.ticket ul { list-style: none; margin: 0; padding: 0; }
+.ticket li { display: flex; justify-content: space-between; gap: .5rem; padding: .15rem 0; border-bottom: 1px dashed #999; }
+.ticket li.vacio { color: #777; justify-content: center; }
+.totales { margin-top: .6rem; display: grid; gap: .15rem; }
+.totales div { display: flex; justify-content: space-between; }
+.totales .total { font-weight: 700; border-top: 2px solid var(--borde); padding-top: .3rem; margin-top: .2rem; }
+.codigo { height: 28px; margin: .8rem 0; background: repeating-linear-gradient(90deg, var(--borde) 0 2px, transparent 2px 5px, var(--borde) 5px 6px, transparent 6px 10px); }
+
+/* ---------- Botones ---------- */
+.boton {
+  cursor: pointer; border: 2px solid var(--borde); background: var(--acento); color: var(--acento-texto);
+  padding: .5rem .9rem; border-radius: var(--radio); font-weight: 600;
+}
+.boton.secundario { background: var(--papel); color: var(--texto); }
+.boton:disabled { opacity: .4; cursor: not-allowed; }
+.boton:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.ticket .boton { width: 100%; }
+
+/* ---------- Etiqueta del paso ---------- */
+.paso {
+  position: absolute; left: 1.5rem; bottom: 1.5rem; max-width: 280px; z-index: 2;
+  background: var(--papel); border: 2px solid var(--borde); border-radius: 6px; padding: .8rem 1rem;
+}
+.paso h2 { margin: .1rem 0; font-size: 1.15rem; }
+.paso p { margin: 0 0 .6rem; font-size: .8rem; }
+.paso small { font-size: .7rem; color: #555; }
+.paso-botones { display: flex; gap: .5rem; }
+
+/* ---------- Modal ---------- */
+dialog { border: 2px solid var(--borde); border-radius: 6px; background: var(--papel); color: var(--texto); padding: 1.2rem; width: min(380px, 92vw); }
+dialog::backdrop { background: rgba(0, 0, 0, .45); }
+dialog h2 { margin-top: 0; }
+dialog label { display: grid; gap: .25rem; margin-bottom: .7rem; font-size: .85rem; }
+dialog input, dialog select, dialog textarea { border: 2px solid var(--borde); border-radius: 6px; padding: .45rem; background: #fff; }
+.modal-botones { display: flex; justify-content: space-between; gap: .5rem; }
+
+/* ---------- Móvil ---------- */
+/* ---------- Formas nuevas, salsas y giro de bandeja ---------- */
+.forma.f-palito { width: 100%; aspect-ratio: 4/1; border-radius: 25%; }
+.forma.f-hoja   { width: 100%; aspect-ratio: 1; border-radius: 0 75% 0 75%; }
+.forma.f-aro    { width: 100%; aspect-ratio: 1; border-radius: 50%; background: transparent; border: 3px solid var(--c); }
+.forma.con-imagen { aspect-ratio: 1; }
+.plato .forma { border-width: 1px; }
+.plato .forma.f-aro { border-width: 2.5px; }
+.muestra .forma.f-palito { max-width: 56px; }
+.opciones { transform-origin: -45% 50%; max-height: 82vh; overflow-y: auto; padding: 4px 6px 4px 0; }
+.opciones.denso { gap: .45rem; }
+.opciones.denso .muestra { width: 40px; height: 40px; }
+.opcion .col { display: grid; gap: .25rem; }
+.modos { display: flex; gap: .3rem; }
+.modos button { cursor: pointer; border: 2px solid var(--borde); background: var(--papel); border-radius: 999px; padding: .05rem .55rem; font-size: .72rem; }
+.modos button.marcada { background: var(--acento); color: var(--acento-texto); }
+.salsa-capa { left: 50%; top: 50%; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.salsa-capa path { pointer-events: stroke; cursor: pointer; }
+.cacharro { width: 15%; aspect-ratio: 1; border-radius: 50%; background: var(--papel); border: 2px solid var(--borde); display: grid; place-items: center; }
+.cacharro i { width: 68%; aspect-ratio: 1; border-radius: 50%; background: var(--c); border: 1px solid rgba(0, 0, 0, .3); }
+
+@media (max-width: 800px) {
+  .escena { height: auto; min-height: 100vh; grid-template-columns: 1fr; overflow: visible; padding-bottom: 12rem; }
+  .centro { order: 1; padding-top: 1rem; }
+  .plato { width: min(86vw, 60vh); }
+  .mesa { order: 2; height: auto; border: 2px solid var(--borde); border-radius: var(--radio); padding: 1rem; margin: 0 1rem; }
+  .opciones { flex-direction: row; flex-wrap: wrap; }
+  .ticket { order: 3; margin: 0 1rem; max-height: none; }
+  .paso { position: fixed; left: 0; right: 0; bottom: 0; max-width: none; border-radius: 6px 6px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

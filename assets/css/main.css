@@ -1,0 +1,88 @@
+/* Estilo general de Croq'N Go (se apoya en base.css, tu hoja original) */
+:root { --marron: #5F3D2E; --crema: #F2E1B1; --arena: #E8C88A; --naranja: #E6A670; --rojo: #E61B23; --alto: 84px; }
+html { scroll-behavior: smooth; }
+body { padding-top: var(--alto); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
+
+/* ---------- Cabecera fija ---------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; height: var(--alto); z-index: 100; padding: 0 clamp(.8rem, 3vw, 2rem);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; text-align: left;
+  background: rgba(242, 225, 177, .92); backdrop-filter: blur(6px); border-bottom: 4px solid var(--marron);
+}
+.site-header .main-logo { max-width: none; height: 54px; width: auto; filter: none; }
+.site-header nav { display: flex; gap: .4rem; margin: 0; }
+.site-header nav a { margin: 0; padding: .3rem 1rem; border-width: 2px; font-size: .95rem; }
+.site-header nav a.activo { background: var(--marron); color: var(--crema); }
+.btn-pide, .btn-grande {
+  background: var(--rojo); color: #fff; text-decoration: none; font-weight: 600; white-space: nowrap;
+  border: 3px solid var(--marron); border-radius: 999px; box-shadow: 3px 3px 0 var(--marron); transition: transform .15s, box-shadow .15s;
+}
+.btn-pide { padding: .5rem 1.2rem; }
+.btn-pide:hover, .btn-grande:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--marron); }
+
+/* ---------- Portada ---------- */
+.hero { position: relative; min-height: calc(100vh - var(--alto)); display: grid; place-items: center; overflow: hidden; padding: 2rem 1rem; }
+.hero-txt { position: relative; z-index: 3; text-align: center; }
+.kicker { margin: 0 0 .6rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; font-size: .9rem; }
+.hero h1 { font-family: 'Shrikhand', cursive; font-size: clamp(4rem, 15vw, 12rem); line-height: .95; margin: 0 0 1.5rem; color: var(--marron); text-shadow: 6px 6px 0 var(--naranja); }
+.hero h1 span { color: var(--rojo); }
+.btn-grande { display: inline-block; padding: .8rem 2.2rem; font-size: clamp(1.3rem, 3vw, 2rem); }
+.fire { display: inline-block; opacity: 0; transform: translateY(8px); transition: .3s; }
+.btn-grande:hover .fire { opacity: 1; transform: none; animation: bounce .5s infinite alternate; }
+.hero-img { position: absolute; right: 5%; bottom: 3%; width: min(36vw, 440px); mix-blend-mode: multiply; z-index: 2; animation: flota 5s ease-in-out infinite alternate; }
+@keyframes flota { to { transform: translateY(-16px) rotate(2deg); } }
+.polaroid-h {
+  position: absolute; left: 4%; top: 9%; z-index: 2; width: min(22vw, 230px); padding: 12px 12px 34px; background: #fff;
+  box-shadow: 5px 10px 20px rgba(0, 0, 0, .3); rotate: -6deg; color: #333; text-decoration: none; text-align: center;
+  font-family: 'Shrikhand', cursive; transition: rotate .3s, scale .3s;
+}
+.polaroid-h:hover { rotate: 0deg; scale: 1.06; }
+.polaroid-h img { display: block; width: 100%; } .polaroid-h span { display: block; margin-top: 10px; font-size: .95rem; }
+.sticker {
+  position: absolute; left: 7%; bottom: 8%; z-index: 2; max-width: 300px; padding: .8rem 1.4rem; background: var(--rojo); color: #fff;
+  border: 5px solid #fff; border-radius: 5px; box-shadow: 6px 6px 0 rgba(0, 0, 0, .2); rotate: 5deg; text-decoration: none;
+  font: 2rem/1.05 Impact, sans-serif; text-transform: uppercase; transition: rotate .3s;
+}
+.sticker:hover { rotate: -3deg; }
+
+.marquee { overflow: hidden; white-space: nowrap; background: var(--marron); color: var(--crema); border-block: 4px solid var(--rojo); rotate: -1.2deg; margin: 1.5rem -3%; }
+.marquee div { display: inline-block; padding: .7rem 0; font: 1.7rem 'Shrikhand', cursive; animation: marq 32s linear infinite; }
+.marquee span { margin: 0 1.2rem; }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+.lista-sec { max-width: 1200px; margin: 0 auto; padding: 4rem 1rem; text-align: center; }
+.lista { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
+.lista li { font: clamp(2rem, 6vw, 5rem)/1.15 'Shrikhand', cursive; }
+.lista li:not(:last-child)::after { content: "\00a0/\00a0"; color: var(--naranja); }
+.lista a { color: var(--marron); text-decoration: none; transition: color .2s; }
+.lista a:hover, .lista a:focus-visible { color: var(--rojo); }
+.lista-img { position: fixed; z-index: 50; width: 220px; pointer-events: none; opacity: 0; transition: opacity .2s; mix-blend-mode: multiply; }
+
+.spotify { max-width: 640px; margin: 2rem auto 4rem; padding: 1.2rem; text-align: center; color: #fff; background: #000; border: 10px solid #1DB954; border-radius: 20px; box-shadow: 10px 10px 0 var(--marron); }
+.spotify h2 { margin: 0 0 1rem; font-family: 'Shrikhand', cursive; }
+
+/* ---------- Carta, contacto, pie ---------- */
+.pagina-titulo { padding: 2.5rem 1rem 0; text-align: center; }
+.pagina-titulo h1 { margin: 0; font: clamp(3rem, 9vw, 7rem)/1 'Shrikhand', cursive; text-shadow: 5px 5px 0 var(--naranja); }
+.buy-btn { display: grid; place-items: center; text-decoration: none; }
+.pronto { position: absolute; right: 15px; bottom: 15px; padding: .3rem .8rem; background: var(--marron); color: var(--crema); border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.croqueta-card .precio { margin: .3rem 0 0; font-weight: 600; }
+.site-footer { margin-top: 3rem; padding: 2rem 1rem; text-align: center; background: var(--marron); color: var(--crema); }
+.foot-big { margin: 0; font: clamp(2.5rem, 10vw, 6rem) 'Shrikhand', cursive; }
+.site-footer a { color: var(--naranja); } .foot-small { font-size: .8rem; opacity: .8; }
+
+/* ---------- Aparecer al hacer scroll (solo si hay JavaScript) ---------- */
+.js .rev { opacity: 0; translate: 0 30px; transition: opacity .6s, translate .6s; }
+.js .rev.vis { opacity: 1; translate: 0 0; }
+
+@media (hover: none) { .alergenos { max-height: 120px; padding: 10px; } }
+@media (max-width: 800px) {
+  :root { --alto: 118px; }
+  .site-header { flex-wrap: wrap; justify-content: space-between; align-content: center; gap: .3rem 1rem; }
+  .site-header .main-logo { height: 40px; } .site-header nav { order: 3; width: 100%; justify-content: center; }
+  .hero-img { position: static; width: 70vw; margin-top: 1rem; } .hero { grid-auto-flow: row; }
+  .polaroid-h { position: static; width: 55vw; margin: 1rem auto; } .sticker { position: static; font-size: 1.5rem; margin: 1rem 0; }
+  .datos-contacto, .mapa-container { width: 92%; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .js .rev { opacity: 1; translate: none; } }
